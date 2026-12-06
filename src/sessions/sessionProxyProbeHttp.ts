@@ -3,7 +3,10 @@ import { createResultError, type PromiseResult } from "#result"
 import type { ProxyHttpResultDTO } from "../proxy/proxyHttpResultDTO.js"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
+import { wahaClientConfigProbe } from "../client/wahaClientConfigProbe.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { proxyProbeServerDefaults } from "../proxy/proxyProbeServerDefaults.js"
+import { proxyProbeWaitBudgetMs } from "../proxy/proxyProbeWaitBudgetMs.js"
 import {
   sessionProxyProbeHttpOptionsSchema,
   type SessionProxyProbeHttpOptions,
@@ -20,8 +23,9 @@ export async function sessionProxyProbeHttp(options: SessionProxyProbeHttpOption
   const session = sessionResolveName(parsed.output.session, config.session)
   if (!session) return createResultError(op, "session is required (options.session or config.session)")
 
+  const budgetMs = proxyProbeWaitBudgetMs(timeout ?? proxyProbeServerDefaults.timeoutMs)
   return wahaRequest<ProxyHttpResultDTO>({
-    config,
+    config: wahaClientConfigProbe(config, budgetMs),
     method: "POST",
     path: wahaPathApi(`/sessions/${encodeURIComponent(session)}/proxy/probe/http`),
     body: bodyOmitUndefined({ timeout, url, method }),

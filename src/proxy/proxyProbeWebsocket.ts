@@ -2,7 +2,10 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
+import { wahaClientConfigProbe } from "../client/wahaClientConfigProbe.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { proxyProbeServerDefaults } from "./proxyProbeServerDefaults.js"
+import { proxyProbeWaitBudgetMs } from "./proxyProbeWaitBudgetMs.js"
 import type { ProxyWebSocketResultDTO } from "./proxyWebSocketResultDTO.js"
 import {
   proxyProbeWebsocketOptionsSchema,
@@ -16,8 +19,12 @@ export async function proxyProbeWebsocket(options: ProxyProbeWebsocketOptions): 
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
 
   const { config, proxy, timeout, url, duration, pingInterval } = parsed.output
+  const budgetMs = proxyProbeWaitBudgetMs(
+    timeout ?? proxyProbeServerDefaults.timeoutMs,
+    duration ?? proxyProbeServerDefaults.durationMs,
+  )
   return wahaRequest<ProxyWebSocketResultDTO>({
-    config,
+    config: wahaClientConfigProbe(config, budgetMs),
     method: "POST",
     path: wahaPathApi("/proxy/probe/websocket"),
     body: bodyOmitUndefined({ proxy, timeout, url, duration, pingInterval }),
