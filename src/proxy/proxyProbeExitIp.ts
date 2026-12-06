@@ -1,0 +1,22 @@
+import * as a from "valibot"
+import { createResultError, type PromiseResult } from "#result"
+import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
+import { wahaPathApi } from "../client/wahaPathApi.js"
+import { wahaRequest } from "../client/wahaRequest.js"
+import type { ProxyExitIpResultDTO } from "./proxyExitIpResultDTO.js"
+import { proxyProbeExitIpOptionsSchema, type ProxyProbeExitIpOptions } from "./proxyProbeExitIpOptionsSchema.js"
+
+/** WAHA · POST /api/proxy/probe/exit-ip — the IP address the internet sees behind the proxy. */
+export async function proxyProbeExitIp(options: ProxyProbeExitIpOptions): PromiseResult<ProxyExitIpResultDTO> {
+  const op = "proxyProbeExitIp"
+  const parsed = a.safeParse(proxyProbeExitIpOptionsSchema, options)
+  if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
+
+  const { config, proxy, timeout, url } = parsed.output
+  return wahaRequest<ProxyExitIpResultDTO>({
+    config,
+    method: "POST",
+    path: wahaPathApi("/proxy/probe/exit-ip"),
+    body: bodyOmitUndefined({ proxy, timeout, url }),
+  })
+}

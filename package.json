@@ -136,6 +136,10 @@
       "types": "./dist/profile/*.d.ts",
       "import": "./dist/profile/*.js"
     },
+    "./proxy/*.js": {
+      "types": "./dist/proxy/*.d.ts",
+      "import": "./dist/proxy/*.js"
+    },
     "./server/*.js": {
       "types": "./dist/server/*.d.ts",
       "import": "./dist/server/*.js"
