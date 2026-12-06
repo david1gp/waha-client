@@ -116,6 +116,7 @@ export WAHA_SESSION=default
 waha-client --help
 waha-client version
 waha-client sessions list|get|create|update|start|stop|logout|restart|delete|me|capping|timelock|start-all|stop-all|logout-all
+waha-client sessions proxy info|probe-connect|probe-exit-ip|probe-http|probe-websocket
 waha-client auth qr|request-code|passkey-challenge|passkey-confirmation|passkey-confirm|passkey-post
 waha-client profile get|name-set|status-set|picture-set|picture-delete
 waha-client server ping|health|version|status|stop|environment|debug-cpu|debug-heapsnapshot|debug-browser-trace|screenshot
@@ -134,6 +135,7 @@ waha-client media voice-convert|video-convert
 waha-client storage file-get|file-delete|s3-object-get
 waha-client api-keys create|list|media-create|control-create|update|delete
 waha-client apps list|create|get|update|delete|purge|session-purge|chatwoot-locales|phone-cache-db|phone-cache-memory|phone-cache-stats|phone-cache-purge
+waha-client proxy info|probe-connect|probe-exit-ip|probe-http|probe-websocket
 
 # Examples
 waha-client sessions get --session default
@@ -142,6 +144,9 @@ waha-client auth qr --format image --output qr.png
 waha-client messages send-text --chatId 123@c.us --text "hello"
 waha-client messages send-sticker --chatId 123@c.us --file ./sticker.webp --reply_to message-id
 waha-client events observe --limit 25
+WAHA_TEST_PROXY_PASSWORD=... waha-client proxy probe-http --proxyServer proxy.example.com:1080 --proxyScheme http \
+  --proxyUsername user --proxyPasswordEnv WAHA_TEST_PROXY_PASSWORD --url https://example.com --method HEAD
+waha-client sessions proxy probe-websocket --session default --duration 5000 --pingInterval 0 --timeoutMs 15000
 ```
 
 Override env per call with `--baseUrl`, `--apiKey`, `--session`.
@@ -157,6 +162,24 @@ Nested records and arrays are passed as JSON flags and are forwarded without res
 bytes (`auth qr --format image`, server diagnostics, `screenshot`, storage gets, and media conversion) accept
 `--output PATH`; with no output path they print `{ "encoding": "base64", "data": "..." }`, and with a path they write
 the bytes and print no success JSON.
+
+`status send-text|send-image|send-voice|send-video` accept `--canBeReshared` / `--noCanBeReshared` (allow contacts to
+reshare the status). `messages send-seen` accepts `--type read|played`.
+
+`proxy` (global, the proxy config travels in the body) and `sessions proxy` (uses the session's own proxy config) run
+WAHA proxy diagnostics. Global commands take `--proxyServer <host:port>` (required), `--proxyScheme http|https|socks5`,
+`--proxyUsername`, and `--proxyPasswordEnv <ENV_NAME>`. The password is never a flag value: the CLI reads it from the
+named environment variable, so it stays out of argv and shell history. `proxy info` makes no network call and returns
+the URL without credentials. Probe commands accept `--url`, `--probeTimeout <ms>` (server-side probe wait, 1000-60000,
+WAHA default 10000), and `--timeoutMs <ms>` (HTTP request timeout for that call, overriding `WAHA_TIMEOUT_MS`). `probe-http`
+accepts `--method GET|HEAD` (WAHA default HEAD). `probe-websocket` accepts `--duration <ms>` (1000-600000) and
+`--pingInterval <ms>` (0-600000, 0 stays idle); set `--timeoutMs` above `duration + probeTimeout` or the HTTP request
+aborts before the probe finishes.
+
+Probe failures are not CLI errors. WAHA answers HTTP 200 with `ok: false` and an `error` object
+(`{ code, message }`, codes such as `PROXY_AUTH_FAILED`, `PROXY_TIMEOUT`, `PROXY_HOST_NOT_FOUND`). The CLI prints that
+body and exits 0, so check `ok` in scripts. Exit code 1 with Result JSON on stderr is reserved for local validation
+errors (missing password env var, invalid scheme) and transport failures such as an aborted request.
 
 `events observe` prints each validated event envelope as one compact JSON line, observes 10 events by default, and
 accepts a positive integer `--limit N`. It uses the `WAHA_TIMEOUT_MS` timeout (30 seconds by default), with no separate
