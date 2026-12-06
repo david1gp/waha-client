@@ -51,5 +51,4 @@ Session routes use the session's own proxy config, so they take no proxy flags.
 
 ## Not changed
 - Release metadata (`package.json` version, `changelogs/`) and the pin.
-- Release metadata (`package.json` version, `changelogs/`) and the pin.
-- The repo has no `2026.10.1` / `2026.11.1` pin or compatibility table; that string only appears in `docs/20261107_communities.md` as a fork planning note. No pin machinery was added.
+- No pin or compatibility table was added. The coverage baseline is recorded in the README WAHA section: fork `2026.11.1` at `4838736a`. The `2026.10.1` in image labels is the upstream base tag.

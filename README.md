@@ -192,6 +192,8 @@ CLI timeout flag, and closes successfully after reaching the limit.
 
 ## WAHA
 
+Coverage baseline: WAHA fork `2026.11.1` (`david1gp/waha` at `4838736a`, which reports version `2026.11.1`). Image labels such as `2026.10.1-communities-*` name the upstream base tag, not the version the server reports.
+
 Talks to a running [WAHA](https://github.com/devlikeapro/waha) instance. See the [WAHA docs](https://waha.devlike.pro/) for server setup.
 
 ## License
