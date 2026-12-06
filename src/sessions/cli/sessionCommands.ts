@@ -25,6 +25,7 @@ import { sessionsStart } from "../sessionsStart.js"
 import { sessionsStop } from "../sessionsStop.js"
 import { sessionTimelockGet } from "../sessionTimelockGet.js"
 import { sessionUpdate } from "../sessionUpdate.js"
+import { sessionProxyCommands } from "./sessionProxyCommands.js"
 
 type SessionNameFlags = CliConfigFlags
 type SessionlessFlags = { baseUrl?: string; apiKey?: string }
@@ -288,6 +289,7 @@ export const sessionCommands = buildRouteMap({
     me: meCommand,
     capping: cappingCommand,
     timelock: timelockCommand,
+    proxy: sessionProxyCommands,
     "start-all": startAllCommand,
     "stop-all": stopAllCommand,
     "logout-all": logoutAllCommand,

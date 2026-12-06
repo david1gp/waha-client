@@ -15,6 +15,7 @@ import { mediaCommands } from "../media/cli/mediaCommands.js"
 import { messageCommands } from "../messages/cli/messageCommands.js"
 import { presenceCommands } from "../presence/cli/presenceCommands.js"
 import { profileCommands } from "../profile/cli/profileCommands.js"
+import { proxyCommands } from "../proxy/cli/proxyCommands.js"
 import { serverCommands } from "../server/cli/serverCommands.js"
 import { sessionCommands } from "../sessions/cli/sessionCommands.js"
 import { statusCommands } from "../status/cli/statusCommands.js"
@@ -42,6 +43,7 @@ const routes = buildRouteMap({
     presence: presenceCommands,
     server: serverCommands,
     profile: profileCommands,
+    proxy: proxyCommands,
     status: statusCommands,
   },
   docs: {
