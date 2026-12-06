@@ -9,4 +9,6 @@ export type StatusVoiceSendOptions = {
   convert?: boolean
   id?: string
   contacts?: string[]
+  /** Allow contacts to reshare the status. WAHA defaults to true when omitted. */
+  canBeReshared?: boolean
 }

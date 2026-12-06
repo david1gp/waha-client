@@ -19,6 +19,7 @@ const statusImageSendOptionsSchema = a.object({
   caption: a.optional(a.string()),
   id: a.optional(a.string()),
   contacts: a.optional(a.array(a.string())),
+  canBeReshared: a.optional(a.boolean()),
 })
 
 export async function statusImageSend(options: StatusImageSendOptions): PromiseResult<unknown> {
@@ -26,7 +27,7 @@ export async function statusImageSend(options: StatusImageSendOptions): PromiseR
   const parsed = a.safeParse(statusImageSendOptionsSchema, options)
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
 
-  const { config, session, file, caption, id, contacts } = parsed.output
+  const { config, session, file, caption, id, contacts, canBeReshared } = parsed.output
   const sessionR = wahaResolveSession(op, config, session)
   if (!sessionR.success) return sessionR
 
@@ -34,6 +35,6 @@ export async function statusImageSend(options: StatusImageSendOptions): PromiseR
     config,
     method: "POST",
     path: wahaPathSession(sessionR.data, "/status/image"),
-    body: bodyOmitUndefined({ file, caption, id, contacts }),
+    body: bodyOmitUndefined({ file, caption, id, contacts, canBeReshared }),
   })
 }

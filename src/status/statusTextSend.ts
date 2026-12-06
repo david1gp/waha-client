@@ -20,6 +20,7 @@ const statusTextSendOptionsSchema = a.object({
   linkPreviewHighQuality: a.optional(a.boolean()),
   id: a.optional(a.string()),
   contacts: a.optional(a.array(a.string())),
+  canBeReshared: a.optional(a.boolean()),
 })
 
 export async function statusTextSend(options: StatusTextSendOptions): PromiseResult<unknown> {
@@ -27,8 +28,18 @@ export async function statusTextSend(options: StatusTextSendOptions): PromiseRes
   const parsed = a.safeParse(statusTextSendOptionsSchema, options)
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
 
-  const { config, session, text, backgroundColor, font, linkPreview, linkPreviewHighQuality, id, contacts } =
-    parsed.output
+  const {
+    config,
+    session,
+    text,
+    backgroundColor,
+    font,
+    linkPreview,
+    linkPreviewHighQuality,
+    id,
+    contacts,
+    canBeReshared,
+  } = parsed.output
   const sessionR = wahaResolveSession(op, config, session)
   if (!sessionR.success) return sessionR
 
@@ -44,6 +55,7 @@ export async function statusTextSend(options: StatusTextSendOptions): PromiseRes
       linkPreviewHighQuality,
       id,
       contacts,
+      canBeReshared,
     }),
   })
 }

@@ -20,6 +20,7 @@ const statusVideoSendOptionsSchema = a.object({
   convert: a.optional(a.boolean()),
   id: a.optional(a.string()),
   contacts: a.optional(a.array(a.string())),
+  canBeReshared: a.optional(a.boolean()),
 })
 
 export async function statusVideoSend(options: StatusVideoSendOptions): PromiseResult<unknown> {
@@ -27,7 +28,7 @@ export async function statusVideoSend(options: StatusVideoSendOptions): PromiseR
   const parsed = a.safeParse(statusVideoSendOptionsSchema, options)
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
 
-  const { config, session, file, caption, convert, id, contacts } = parsed.output
+  const { config, session, file, caption, convert, id, contacts, canBeReshared } = parsed.output
   const sessionR = wahaResolveSession(op, config, session)
   if (!sessionR.success) return sessionR
 
@@ -35,6 +36,6 @@ export async function statusVideoSend(options: StatusVideoSendOptions): PromiseR
     config,
     method: "POST",
     path: wahaPathSession(sessionR.data, "/status/video"),
-    body: bodyOmitUndefined({ file, caption, convert, id, contacts }),
+    body: bodyOmitUndefined({ file, caption, convert, id, contacts, canBeReshared }),
   })
 }

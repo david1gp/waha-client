@@ -20,6 +20,7 @@ const statusVoiceSendOptionsSchema = a.object({
   convert: a.optional(a.boolean()),
   id: a.optional(a.string()),
   contacts: a.optional(a.array(a.string())),
+  canBeReshared: a.optional(a.boolean()),
 })
 
 export async function statusVoiceSend(options: StatusVoiceSendOptions): PromiseResult<unknown> {
@@ -27,7 +28,7 @@ export async function statusVoiceSend(options: StatusVoiceSendOptions): PromiseR
   const parsed = a.safeParse(statusVoiceSendOptionsSchema, options)
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
 
-  const { config, session, file, backgroundColor, convert, id, contacts } = parsed.output
+  const { config, session, file, backgroundColor, convert, id, contacts, canBeReshared } = parsed.output
   const sessionR = wahaResolveSession(op, config, session)
   if (!sessionR.success) return sessionR
 
@@ -35,6 +36,6 @@ export async function statusVoiceSend(options: StatusVoiceSendOptions): PromiseR
     config,
     method: "POST",
     path: wahaPathSession(sessionR.data, "/status/voice"),
-    body: bodyOmitUndefined({ file, backgroundColor, convert, id, contacts }),
+    body: bodyOmitUndefined({ file, backgroundColor, convert, id, contacts, canBeReshared }),
   })
 }

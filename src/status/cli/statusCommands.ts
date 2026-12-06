@@ -30,6 +30,7 @@ const sendTextCommand = buildCommand({
       linkPreview?: boolean
       linkPreviewHighQuality?: boolean
       id?: string
+      canBeReshared?: boolean
     } & ContactsFlags,
   ) {
     await cliRunApi(this, flags, (config) =>
@@ -42,6 +43,7 @@ const sendTextCommand = buildCommand({
         linkPreview: flags.linkPreview,
         linkPreviewHighQuality: flags.linkPreviewHighQuality,
         id: flags.id,
+        canBeReshared: flags.canBeReshared,
         contacts: contacts(flags.contacts),
       }),
     )
@@ -54,6 +56,7 @@ const sendTextCommand = buildCommand({
       font: cliScalarFlagParams.optionalNumber("Font number"),
       linkPreview: cliScalarFlagParams.optionalBoolean("Include link preview"),
       linkPreviewHighQuality: cliScalarFlagParams.optionalBoolean("Use high-quality link preview"),
+      canBeReshared: cliScalarFlagParams.optionalBoolean("Allow contacts to reshare the status"),
       id: cliScalarFlagParams.optionalString("Status id"),
       contacts: cliScalarFlagParams.optionalString("Comma-separated contact ids"),
     },
@@ -64,7 +67,7 @@ const sendTextCommand = buildCommand({
 const sendImageCommand = buildCommand({
   async func(
     this: CommandContext,
-    flags: CliConfigFlags & { file: string; caption?: string; id?: string } & ContactsFlags,
+    flags: CliConfigFlags & { file: string; caption?: string; id?: string; canBeReshared?: boolean } & ContactsFlags,
   ) {
     const fileResult = await statusFileResolve(flags.file, "image/jpeg")
     if (!fileResult.success) cliFail(fileResult)
@@ -75,6 +78,7 @@ const sendImageCommand = buildCommand({
         file: fileResult.data,
         caption: flags.caption,
         id: flags.id,
+        canBeReshared: flags.canBeReshared,
         contacts: contacts(flags.contacts),
       }),
     )
@@ -85,6 +89,7 @@ const sendImageCommand = buildCommand({
       file: cliScalarFlagParams.requiredString("Image file path or URL"),
       caption: cliScalarFlagParams.optionalString("Status caption"),
       id: cliScalarFlagParams.optionalString("Status id"),
+      canBeReshared: cliScalarFlagParams.optionalBoolean("Allow contacts to reshare the status"),
       contacts: cliScalarFlagParams.optionalString("Comma-separated contact ids"),
     },
   },
@@ -94,7 +99,13 @@ const sendImageCommand = buildCommand({
 const sendVoiceCommand = buildCommand({
   async func(
     this: CommandContext,
-    flags: CliConfigFlags & { file: string; backgroundColor?: string; convert?: boolean; id?: string } & ContactsFlags,
+    flags: CliConfigFlags & {
+      file: string
+      backgroundColor?: string
+      convert?: boolean
+      id?: string
+      canBeReshared?: boolean
+    } & ContactsFlags,
   ) {
     const fileResult = await statusFileResolve(flags.file, "audio/ogg")
     if (!fileResult.success) cliFail(fileResult)
@@ -106,6 +117,7 @@ const sendVoiceCommand = buildCommand({
         backgroundColor: flags.backgroundColor,
         convert: flags.convert,
         id: flags.id,
+        canBeReshared: flags.canBeReshared,
         contacts: contacts(flags.contacts),
       }),
     )
@@ -116,6 +128,7 @@ const sendVoiceCommand = buildCommand({
       file: cliScalarFlagParams.requiredString("Voice file path or URL"),
       backgroundColor: cliScalarFlagParams.optionalString("Background color"),
       convert: cliScalarFlagParams.optionalBoolean("Convert audio"),
+      canBeReshared: cliScalarFlagParams.optionalBoolean("Allow contacts to reshare the status"),
       id: cliScalarFlagParams.optionalString("Status id"),
       contacts: cliScalarFlagParams.optionalString("Comma-separated contact ids"),
     },
@@ -126,7 +139,13 @@ const sendVoiceCommand = buildCommand({
 const sendVideoCommand = buildCommand({
   async func(
     this: CommandContext,
-    flags: CliConfigFlags & { file: string; caption?: string; convert?: boolean; id?: string } & ContactsFlags,
+    flags: CliConfigFlags & {
+      file: string
+      caption?: string
+      convert?: boolean
+      id?: string
+      canBeReshared?: boolean
+    } & ContactsFlags,
   ) {
     const fileResult = await statusFileResolve(flags.file, "video/mp4")
     if (!fileResult.success) cliFail(fileResult)
@@ -138,6 +157,7 @@ const sendVideoCommand = buildCommand({
         caption: flags.caption,
         convert: flags.convert,
         id: flags.id,
+        canBeReshared: flags.canBeReshared,
         contacts: contacts(flags.contacts),
       }),
     )
@@ -148,6 +168,7 @@ const sendVideoCommand = buildCommand({
       file: cliScalarFlagParams.requiredString("Video file path or URL"),
       caption: cliScalarFlagParams.optionalString("Status caption"),
       convert: cliScalarFlagParams.optionalBoolean("Convert video"),
+      canBeReshared: cliScalarFlagParams.optionalBoolean("Allow contacts to reshare the status"),
       id: cliScalarFlagParams.optionalString("Status id"),
       contacts: cliScalarFlagParams.optionalString("Comma-separated contact ids"),
     },
