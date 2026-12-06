@@ -100,8 +100,8 @@ console.log(event.data.payload.body)
 - `WAHA_BASE_URL` (required) — WAHA server base URL (e.g. `http://localhost:3000`)
 - `WAHA_API_KEY` (optional) — sent as `X-Api-Key`
 - `WAHA_SESSION` (optional) — default session name for session-scoped endpoints
-- `WAHA_TIMEOUT_MS` (optional) — request timeout
-- `WAHA_RETRIES` (optional) — retry count
+- `WAHA_TIMEOUT_MS` (optional) — request timeout, default 30000 ms. An explicit value also replaces the derived budget of proxy probes.
+- `WAHA_RETRIES` (optional) — retry count. Proxy probes never retry.
 
 Bun loads `.env` automatically when you run via `bun`.
 
@@ -146,7 +146,7 @@ waha-client messages send-sticker --chatId 123@c.us --file ./sticker.webp --repl
 waha-client events observe --limit 25
 WAHA_TEST_PROXY_PASSWORD=... waha-client proxy probe-http --proxyServer proxy.example.com:1080 --proxyScheme http \
   --proxyUsername user --proxyPasswordEnv WAHA_TEST_PROXY_PASSWORD --url https://example.com --method HEAD
-waha-client sessions proxy probe-websocket --session default --duration 5000 --pingInterval 0 --timeoutMs 15000
+waha-client sessions proxy probe-websocket --session default --duration 5000 --pingInterval 0 --timeoutMs 20000
 ```
 
 Override env per call with `--baseUrl`, `--apiKey`, `--session`.
@@ -173,8 +173,13 @@ named environment variable, so it stays out of argv and shell history. `proxy in
 the URL without credentials. Probe commands accept `--url`, `--probeTimeout <ms>` (server-side probe wait, 1000-60000,
 WAHA default 10000), and `--timeoutMs <ms>` (HTTP request timeout for that call, overriding `WAHA_TIMEOUT_MS`). `probe-http`
 accepts `--method GET|HEAD` (WAHA default HEAD). `probe-websocket` accepts `--duration <ms>` (1000-600000) and
-`--pingInterval <ms>` (0-600000, 0 stays idle); set `--timeoutMs` above `duration + probeTimeout` or the HTTP request
-aborts before the probe finishes.
+`--pingInterval <ms>` (0-600000, 0 stays idle).
+
+Probe HTTP requests get their own client timeout unless `--timeoutMs` or `WAHA_TIMEOUT_MS` is set: the probe wait
+(`--probeTimeout`, default 10000 ms) plus, for `probe-websocket`, the hold (`--duration`, default 40000 ms), plus a 5 s
+margin, and never less than 30 s. Defaults give 30 s for connect, exit-ip and http probes and 55 s for websocket probes.
+An explicit `--timeoutMs` or `WAHA_TIMEOUT_MS` is used as given, so for long websocket probes set it above
+`duration + probeTimeout`. Probe requests are sent once, even when `WAHA_RETRIES` is set, so a slow probe is not re-run.
 
 Probe failures are not CLI errors. WAHA answers HTTP 200 with `ok: false` and an `error` object
 (`{ code, message }`, codes such as `PROXY_AUTH_FAILED`, `PROXY_TIMEOUT`, `PROXY_HOST_NOT_FOUND`). The CLI prints that
