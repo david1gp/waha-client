@@ -340,6 +340,7 @@ const seenCommand = buildCommand({
         messageId: f.messageId as string | undefined,
         messageIds: f.messageIds as string[] | undefined,
         participant: f.participant as string | undefined,
+        type: f.type as "read" | "played" | undefined,
       }),
     )
   },
@@ -350,6 +351,7 @@ const seenCommand = buildCommand({
       messageId: s.optionalString("Message id"),
       messageIds: s.optionalStringList("Message ids"),
       participant: s.optionalString("Participant"),
+      type: s.optionalString("Receipt type: read or played"),
     },
   },
   docs: { brief: "Mark messages as seen" },

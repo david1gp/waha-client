@@ -17,6 +17,7 @@ const messageSeenSendOptionsSchema = a.object({
   messageId: a.optional(a.string()),
   messageIds: a.optional(a.array(a.string())),
   participant: a.optional(a.string()),
+  type: a.optional(a.picklist(["read", "played"])),
 })
 
 export async function messageSeenSend(options: MessageSeenSendOptions): PromiseResult<unknown> {
@@ -24,13 +25,13 @@ export async function messageSeenSend(options: MessageSeenSendOptions): PromiseR
   const parsed = a.safeParse(messageSeenSendOptionsSchema, options)
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
 
-  const { config, session, chatId, messageId, messageIds, participant } = parsed.output
+  const { config, session, chatId, messageId, messageIds, participant, type } = parsed.output
 
   return wahaRequest({
     config,
     method: "POST",
     path: wahaPathApi("/sendSeen"),
     injectSession: true,
-    body: bodyOmitUndefined({ session, chatId, messageId, messageIds, participant }),
+    body: bodyOmitUndefined({ session, chatId, messageId, messageIds, participant, type }),
   })
 }
