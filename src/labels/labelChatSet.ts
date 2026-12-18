@@ -1,12 +1,11 @@
-import type { LabelChatSetOptions } from "./labelChatSetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { LabelID } from "./labelID.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { LabelChatSetOptions } from "./labelChatSetOptions.js"
+import type { LabelID } from "./labelID.js"
 
 const labelIdSchema = a.object({ id: a.string() })
 

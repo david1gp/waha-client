@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import type { ProxyInfoDTO } from "./proxyInfoDTO.js"
-import { proxyOptionsSchema, type ProxyOptions } from "./proxyOptionsSchema.js"
+import { type ProxyOptions, proxyOptionsSchema } from "./proxyOptionsSchema.js"
 
 /** WAHA-local · POST /api/proxy/info — the proxy URL without credentials; no network call. */
 export async function proxyInfo(options: ProxyOptions): PromiseResult<ProxyInfoDTO> {

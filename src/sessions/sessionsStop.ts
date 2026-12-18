@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { SessionsStopOptions } from "./sessionsStopOptionsSchema.js"
-import { sessionResolveName } from "./sessionResolveName.js"
-import { sessionsStopOptionsSchema } from "./sessionsStopOptionsSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { sessionResolveName } from "./sessionResolveName.js"
+import type { SessionsStopOptions } from "./sessionsStopOptionsSchema.js"
+import { sessionsStopOptionsSchema } from "./sessionsStopOptionsSchema.js"
 
 /** @deprecated WAHA POST /api/sessions/stop */
 export async function sessionsStop(options: SessionsStopOptions): PromiseResult<undefined> {

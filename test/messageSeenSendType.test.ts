@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
-import { messageSeenSend } from "../src/messages/messageSeenSend.js"
 import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
+import { messageSeenSend } from "../src/messages/messageSeenSend.js"
 
 describe("messageSeenSendType", () => {
   const originalFetch = globalThis.fetch

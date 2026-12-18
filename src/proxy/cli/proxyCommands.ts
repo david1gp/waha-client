@@ -5,12 +5,12 @@ import { cliFail } from "../../cli/cliFail.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
 import type { ProxyHttpMethod } from "../proxyHttpMethodSchema.js"
-import { proxyConfigFlagsParse, type ProxyConfigFlags } from "./proxyConfigFlagsParse.js"
 import { proxyInfo } from "../proxyInfo.js"
 import { proxyProbeConnect } from "../proxyProbeConnect.js"
 import { proxyProbeExitIp } from "../proxyProbeExitIp.js"
 import { proxyProbeHttp } from "../proxyProbeHttp.js"
 import { proxyProbeWebsocket } from "../proxyProbeWebsocket.js"
+import { type ProxyConfigFlags, proxyConfigFlagsParse } from "./proxyConfigFlagsParse.js"
 
 type TimeoutFlags = { probeTimeout?: number; timeoutMs?: number }
 type SessionlessFlags = { baseUrl?: string; apiKey?: string }

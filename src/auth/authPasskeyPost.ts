@@ -1,12 +1,11 @@
-import type { AuthPasskeyPostOptions } from "./authPasskeyPostOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { PasskeyAssertionRequest } from "./passkeyAssertionRequest.js"
-import { authResolveSession } from "./authResolveSession.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { AuthPasskeyPostOptions } from "./authPasskeyPostOptions.js"
+import { authResolveSession } from "./authResolveSession.js"
+import type { PasskeyAssertionRequest } from "./passkeyAssertionRequest.js"
 
 const passkeyAssertionResponseSchema = a.object({
   clientDataJSON: a.string(),

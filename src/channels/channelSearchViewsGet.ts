@@ -1,12 +1,11 @@
-import type { ChannelSearchViewsGetOptions } from "./channelSearchViewsGetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { ChannelView } from "./channelView.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { ChannelSearchViewsGetOptions } from "./channelSearchViewsGetOptions.js"
+import type { ChannelView } from "./channelView.js"
 
 const channelSearchViewsGetOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

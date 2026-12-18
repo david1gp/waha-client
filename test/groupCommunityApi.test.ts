@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
 import { join } from "node:path"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { groupCreate } from "../src/groups/groupCreate.js"
 import { groupGet } from "../src/groups/groupGet.js"
-import { groupLinkedParticipantList } from "../src/groups/groupLinkedParticipantList.js"
 import { groupLink } from "../src/groups/groupLink.js"
+import { groupLinkedParticipantList } from "../src/groups/groupLinkedParticipantList.js"
 import { groupSubgroupList } from "../src/groups/groupSubgroupList.js"
 import { groupUnlink } from "../src/groups/groupUnlink.js"
 import * as publicApi from "../src/index.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 const cliPath = join(import.meta.dir, "../src/cli.ts")
 

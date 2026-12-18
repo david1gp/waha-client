@@ -39,7 +39,7 @@ async function loadReachableCommands(routeMap: RouteMap, path: string[] = []): P
 
 function publicOperations(indexSource: string): readonly string[] {
   const operations: string[] = []
-  const exportPattern = /^export \{ ([A-Za-z0-9_]+) \} from "(?!\.\/client\/)(?:[^\"]+)"/gm
+  const exportPattern = /^export \{ ([A-Za-z0-9_]+) \} from "(?!\.\/client\/)(?:[^"]+)"/gm
   for (const match of indexSource.matchAll(exportPattern)) {
     const operation = match[1]
     if (operation !== undefined && !excludedExports.has(operation)) operations.push(operation)

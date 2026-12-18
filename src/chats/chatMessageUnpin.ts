@@ -1,12 +1,11 @@
-import type { ChatMessageUnpinOptions } from "./chatMessageUnpinOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { PinMessageResponse } from "./pinMessageResponse.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { ChatMessageUnpinOptions } from "./chatMessageUnpinOptions.js"
+import type { PinMessageResponse } from "./pinMessageResponse.js"
 
 const chatMessageUnpinOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

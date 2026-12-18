@@ -1,11 +1,10 @@
-import type { ServerStopOptions } from "./serverStopOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { StopResponse } from "./stopResponse.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { ServerStopOptions } from "./serverStopOptions.js"
+import type { StopResponse } from "./stopResponse.js"
 
 const serverStopOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

@@ -1,5 +1,5 @@
-import type { LabelID } from "./labelID.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { LabelID } from "./labelID.js"
 
 export type LabelChatSetOptions = {
   config: WahaClientConfig

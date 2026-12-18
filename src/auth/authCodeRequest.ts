@@ -1,12 +1,11 @@
-import type { AuthCodeRequestOptions } from "./authCodeRequestOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { AuthCodeRequestBody } from "./authCodeRequestBody.js"
-import { authResolveSession } from "./authResolveSession.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { AuthCodeRequestBody } from "./authCodeRequestBody.js"
+import type { AuthCodeRequestOptions } from "./authCodeRequestOptions.js"
+import { authResolveSession } from "./authResolveSession.js"
 
 const authCodeRequestOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

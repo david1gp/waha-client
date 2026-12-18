@@ -1,5 +1,5 @@
-import type { MessagePoll } from "./messagePoll.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { MessagePoll } from "./messagePoll.js"
 
 export type MessagePollSendOptions = {
   config: WahaClientConfig

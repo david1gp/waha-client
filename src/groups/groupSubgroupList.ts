@@ -1,12 +1,11 @@
-import type { GroupSubGroup } from "./groupSubGroup.js"
-import type { GroupSubgroupListOptions } from "./groupSubgroupListOptions.js"
-
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { GroupSubGroup } from "./groupSubGroup.js"
+import type { GroupSubgroupListOptions } from "./groupSubgroupListOptions.js"
 
 const groupSubgroupListOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

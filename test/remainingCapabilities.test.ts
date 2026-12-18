@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
-import { messageStickerSend } from "../src/messages/messageStickerSend.js"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { mediaVideoConvert } from "../src/media/mediaVideoConvert.js"
+import { messageStickerSend } from "../src/messages/messageStickerSend.js"
 import { sessionCappingGet } from "../src/sessions/sessionCappingGet.js"
 import { sessionTimelockGet } from "../src/sessions/sessionTimelockGet.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 describe("remainingCapabilities", () => {
   const originalFetch = globalThis.fetch

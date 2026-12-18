@@ -1,12 +1,11 @@
-import type { ApiKeyUpdateOptions } from "./apiKeyUpdateOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { ApiKeyDTO } from "./apiKeyDTO.js"
-import type { ApiKeyRequest } from "./apiKeyRequest.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { ApiKeyDTO } from "./apiKeyDTO.js"
+import type { ApiKeyRequest } from "./apiKeyRequest.js"
+import type { ApiKeyUpdateOptions } from "./apiKeyUpdateOptions.js"
 
 const apiKeyUpdateOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

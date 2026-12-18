@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { sessionList } from "../src/sessions/sessionList.js"
 import { sessionStart } from "../src/sessions/sessionStart.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 describe("sessionApi", () => {
   const originalFetch = globalThis.fetch

@@ -1,17 +1,16 @@
-import type { MessageContactVcardSendOptions } from "./messageContactVcardSendOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { chatIdSchema } from "../chats/chatIdSchema.js"
+import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { configSchema } from "../client/configSchema.js"
-import { messageContactSchema } from "./messageContactSchema.js"
-import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
-import type { MessageContact } from "./messageContact.js"
-import type { WAMessage } from "./waMessage.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
+import type { MessageContact } from "./messageContact.js"
+import { messageContactSchema } from "./messageContactSchema.js"
+import type { MessageContactVcardSendOptions } from "./messageContactVcardSendOptions.js"
+import type { WAMessage } from "./waMessage.js"
 
 const messageContactVcardSendOptionsSchema = a.object({
   config: configSchema,

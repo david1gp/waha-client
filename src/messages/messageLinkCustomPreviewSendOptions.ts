@@ -1,5 +1,5 @@
-import type { LinkPreviewData } from "./linkPreviewData.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { LinkPreviewData } from "./linkPreviewData.js"
 
 export type MessageLinkCustomPreviewSendOptions = {
   config: WahaClientConfig

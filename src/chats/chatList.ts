@@ -1,14 +1,13 @@
-import type { ChatListOptions } from "./chatListOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { ChatInfo } from "./chatInfo.js"
-import type { ChatSortField } from "./chatSortField.js"
-import type { SortOrder } from "./sortOrder.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { ChatInfo } from "./chatInfo.js"
+import type { ChatListOptions } from "./chatListOptions.js"
+import type { ChatSortField } from "./chatSortField.js"
+import type { SortOrder } from "./sortOrder.js"
 
 const chatListOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

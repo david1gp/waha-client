@@ -15,11 +15,11 @@ import { appList } from "../appList.js"
 import { appPurge } from "../appPurge.js"
 import { appSessionPurge } from "../appSessionPurge.js"
 import { appUpdate } from "../appUpdate.js"
+import type { PhoneNumbersAppName } from "../phoneNumbersAppName.js"
 import { phoneNumbersCacheDbGet } from "../phoneNumbersCacheDbGet.js"
 import { phoneNumbersCacheMemoryGet } from "../phoneNumbersCacheMemoryGet.js"
 import { phoneNumbersCachePurge } from "../phoneNumbersCachePurge.js"
 import { phoneNumbersCacheStatsGet } from "../phoneNumbersCacheStatsGet.js"
-import type { PhoneNumbersAppName } from "../phoneNumbersAppName.js"
 
 const sessionlessConfigFlagParams = {
   baseUrl: cliConfigFlagParams.baseUrl,

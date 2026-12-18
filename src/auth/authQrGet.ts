@@ -1,13 +1,12 @@
-import type { AuthQrGetOptions } from "./authQrGetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { QrCodeFormat } from "./qrCodeFormat.js"
-import type { QrCodeValue } from "./qrCodeValue.js"
-import { authResolveSession } from "./authResolveSession.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { AuthQrGetOptions } from "./authQrGetOptions.js"
+import { authResolveSession } from "./authResolveSession.js"
+import type { QrCodeFormat } from "./qrCodeFormat.js"
+import type { QrCodeValue } from "./qrCodeValue.js"
 
 const authQrGetOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

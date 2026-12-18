@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { SessionsStartOptions } from "./sessionsStartOptionsSchema.js"
-import { sessionResolveName } from "./sessionResolveName.js"
-import { sessionsStartOptionsSchema } from "./sessionsStartOptionsSchema.js"
-import type { SessionDTO } from "./sessionDTO.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { SessionDTO } from "./sessionDTO.js"
+import { sessionResolveName } from "./sessionResolveName.js"
+import type { SessionsStartOptions } from "./sessionsStartOptionsSchema.js"
+import { sessionsStartOptionsSchema } from "./sessionsStartOptionsSchema.js"
 
 /** @deprecated WAHA POST /api/sessions/start — upsert and start */
 export async function sessionsStart(options: SessionsStartOptions): PromiseResult<SessionDTO> {

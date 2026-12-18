@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
+import { unlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { unlink, writeFile } from "node:fs/promises"
 import type { CommandContext } from "@stricli/core"
 import { channelUpdate } from "../src/channels/channelUpdate.js"
 import { channelCommands } from "../src/channels/cli/channelCommands.js"

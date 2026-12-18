@@ -1,13 +1,12 @@
-import type { ProfilePictureSetOptions } from "./profilePictureSetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { WahaFile } from "../media/wahaFile.js"
-import type { WahaResult } from "../client/wahaResult.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { WahaResult } from "../client/wahaResult.js"
+import type { WahaFile } from "../media/wahaFile.js"
+import type { ProfilePictureSetOptions } from "./profilePictureSetOptions.js"
 
 const wahaFileSchema = a.union([
   a.object({

@@ -1,5 +1,5 @@
-import type { GroupCreateRequest } from "./groupCreateRequest.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { GroupCreateRequest } from "./groupCreateRequest.js"
 
 export type GroupCreateOptions = {
   config: WahaClientConfig

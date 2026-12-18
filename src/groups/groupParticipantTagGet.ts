@@ -1,12 +1,11 @@
-import type { GroupParticipantTagGetOptions } from "./groupParticipantTagGetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { GroupParticipantTag } from "./groupParticipantTag.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { GroupParticipantTag } from "./groupParticipantTag.js"
+import type { GroupParticipantTagGetOptions } from "./groupParticipantTagGetOptions.js"
 
 const groupParticipantTagGetOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),
