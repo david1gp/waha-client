@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { SessionsLogoutOptions } from "./sessionsLogoutOptionsSchema.js"
-import { sessionResolveName } from "./sessionResolveName.js"
-import { sessionsLogoutOptionsSchema } from "./sessionsLogoutOptionsSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { sessionResolveName } from "./sessionResolveName.js"
+import type { SessionsLogoutOptions } from "./sessionsLogoutOptionsSchema.js"
+import { sessionsLogoutOptionsSchema } from "./sessionsLogoutOptionsSchema.js"
 
 /** @deprecated WAHA POST /api/sessions/logout */
 export async function sessionsLogout(options: SessionsLogoutOptions): PromiseResult<undefined> {

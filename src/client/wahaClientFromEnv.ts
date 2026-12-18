@@ -1,6 +1,6 @@
 import { createResultError, type Result } from "#result"
-import type { WahaClientConfig } from "./wahaClientConfigSchema.js"
 import { wahaClientConfig } from "./wahaClientConfig.js"
+import type { WahaClientConfig } from "./wahaClientConfigSchema.js"
 
 /**
  * Load WAHA client config from process.env (Bun auto-loads `.env` into process.env).

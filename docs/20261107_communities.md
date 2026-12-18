@@ -78,14 +78,14 @@ Both update timers are enabled: `~/ds` `waha_fork_update` (weekly Wed 11:00
 
 Base `/api/{session}`. `id` = community `…@g.us`. DTO style mirrors `groups.dto.ts`.
 
-| Method + path | Change | Engine backing |
-|---|---|---|
-| `POST /groups` | body += `isParent?: boolean`, `linkedParentId?: string` (mutually exclusive, validated) | whatsmeow `CreateGroup{GroupParent.IsParent}` / `{GroupLinkedParent.LinkedParentJID}`; Baileys `communityCreate` / `communityCreateGroup` (plain: existing `groupCreate`) |
-| `POST /groups/{id}/link` | body `{groupId}` | whatsmeow `LinkGroup(parent=id, child=groupId)`; Baileys `communityLinkGroup(groupId, id)` |
-| `POST /groups/{id}/unlink` | body `{groupId}` | whatsmeow `UnlinkGroup`; Baileys `communityUnlinkGroup` |
-| `GET /groups/{id}/subgroups` | → `[{id, name, isDefaultSubGroup}]` | whatsmeow `GetSubGroups` (`GroupLinkTarget`); Baileys `communityFetchLinkedGroups` |
-| `GET /groups/{id}/linked-participants` | → participant id list (union over subgroups) | whatsmeow `GetLinkedGroupsParticipants`; NOWEB: derive via subgroups + `groupMetadata` union, else default-throw with plan-update note |
-| `GET /groups`, `GET /groups/{id}` | `GroupInfo` += `isParent`, `linkedParentId?`, `isDefaultSubGroup` | whatsmeow `GroupInfo.IsParent/LinkedParentJID/IsDefaultSubGroup`; Baileys `GroupMetadata.isCommunity/linkedParent/isCommunityAnnounce` (mapped in both `ToGroupInfo`) |
+| Method + path                          | Change                                                                                  | Engine backing                                                                                                                                                            |
+| -------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /groups`                         | body += `isParent?: boolean`, `linkedParentId?: string` (mutually exclusive, validated) | whatsmeow `CreateGroup{GroupParent.IsParent}` / `{GroupLinkedParent.LinkedParentJID}`; Baileys `communityCreate` / `communityCreateGroup` (plain: existing `groupCreate`) |
+| `POST /groups/{id}/link`               | body `{groupId}`                                                                        | whatsmeow `LinkGroup(parent=id, child=groupId)`; Baileys `communityLinkGroup(groupId, id)`                                                                                |
+| `POST /groups/{id}/unlink`             | body `{groupId}`                                                                        | whatsmeow `UnlinkGroup`; Baileys `communityUnlinkGroup`                                                                                                                   |
+| `GET /groups/{id}/subgroups`           | → `[{id, name, isDefaultSubGroup}]`                                                     | whatsmeow `GetSubGroups` (`GroupLinkTarget`); Baileys `communityFetchLinkedGroups`                                                                                        |
+| `GET /groups/{id}/linked-participants` | → participant id list (union over subgroups)                                            | whatsmeow `GetLinkedGroupsParticipants`; NOWEB: derive via subgroups + `groupMetadata` union, else default-throw with plan-update note                                    |
+| `GET /groups`, `GET /groups/{id}`      | `GroupInfo` += `isParent`, `linkedParentId?`, `isDefaultSubGroup`                       | whatsmeow `GroupInfo.IsParent/LinkedParentJID/IsDefaultSubGroup`; Baileys `GroupMetadata.isCommunity/linkedParent/isCommunityAnnounce` (mapped in both `ToGroupInfo`)     |
 
 Session layer (`session.abc.ts`): `linkGroup(id, groupId)`, `unlinkGroup(id, groupId)`,
 `getSubGroups(id)`, `getLinkedGroupsParticipants(id)`, `createGroup` request extended.
@@ -151,7 +151,7 @@ verification commands/results only. No e2e suites except where a task says so.
 5. **waha-client.** Contract above. Verify targeted test files during work;
    `bun run check` + `bun run build` once at the end.
 6. **Merge + push.** Commits skill per repo; merge `feat/communities` to mainlines;
-   push forks + waha-client; remove worktrees/branches; upstream PRs are *not* opened
+   push forks + waha-client; remove worktrees/branches; upstream PRs are _not_ opened
    in this plan (separate user decision) but commit messages reference waha#638.
 7. **Deploy `~/cs/waha`.** First inspect (read-only) how the instance is built/run
    (compose/Dockerfile/image refs, env, data volumes). Switch build to `~/adaptive/waha`
@@ -177,7 +177,7 @@ verification commands/results only. No e2e suites except where a task says so.
   are untyped `IQError`s in whatsmeow — WAHA handlers surface the engine error as today;
   do not invent a mapping without live evidence.
 - GOWS cache staleness was observed in Leo's run (WAHA showed parent for 30/255 after
-  external linking). Linking *through* WAHA should update its own cache; Task 8 read-back
+  external linking). Linking _through_ WAHA should update its own cache; Task 8 read-back
   is the proof — if stale, use existing `POST /groups/refresh` and record behavior.
 - gows-plus fork release mechanics (Task 1 inspection) gate Task 4's config bump;
   if no CI builds assets, build binaries locally with `gh release create` uploads.

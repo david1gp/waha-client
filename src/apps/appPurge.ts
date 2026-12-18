@@ -1,10 +1,9 @@
-import type { AppPurgeOptions } from "./appPurgeOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { AppPurgeOptions } from "./appPurgeOptions.js"
 
 const appPurgeOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

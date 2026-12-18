@@ -1,10 +1,9 @@
-import type { ServerPingOptions } from "./serverPingOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { PingResponse } from "./pingResponse.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { PingResponse } from "./pingResponse.js"
+import type { ServerPingOptions } from "./serverPingOptions.js"
 
 const serverPingOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

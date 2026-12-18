@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
+import { wahaPathApi } from "../client/wahaPathApi.js"
+import { wahaRequest } from "../client/wahaRequest.js"
 import type { SessionCreateOptions } from "./sessionCreateOptionsSchema.js"
 import { sessionCreateOptionsSchema } from "./sessionCreateOptionsSchema.js"
 import type { SessionDTO } from "./sessionDTO.js"
-import { wahaPathApi } from "../client/wahaPathApi.js"
-import { wahaRequest } from "../client/wahaRequest.js"
 
 export async function sessionCreate(options: SessionCreateOptions): PromiseResult<SessionDTO> {
   const op = "sessionCreate"

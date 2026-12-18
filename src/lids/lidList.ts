@@ -1,12 +1,11 @@
-import type { LidListOptions } from "./lidListOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { LidToPhoneNumber } from "./lidToPhoneNumber.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { LidListOptions } from "./lidListOptions.js"
+import type { LidToPhoneNumber } from "./lidToPhoneNumber.js"
 
 const lidListOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

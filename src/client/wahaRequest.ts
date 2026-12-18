@@ -1,6 +1,6 @@
 import { createResult, createResultError, type PromiseResult, resultTryParsingFetchErr } from "#result"
-import type { WahaRequestOptions } from "./wahaRequestOptions.js"
 import { wahaRequestBodyWithSession } from "./wahaRequestBodyWithSession.js"
+import type { WahaRequestOptions } from "./wahaRequestOptions.js"
 import { wahaRequestUrl } from "./wahaRequestUrl.js"
 
 const DEFAULT_TIMEOUT_MS = 30_000

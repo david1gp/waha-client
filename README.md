@@ -22,13 +22,7 @@ bun add @adaptive-ds/waha-client
 ## Library
 
 ```ts
-import {
-  wahaClientFromEnv,
-  wahaClientConfig,
-  sessionList,
-  authQrGet,
-  messageTextSend,
-} from "@adaptive-ds/waha-client"
+import { wahaClientFromEnv, wahaClientConfig, sessionList, authQrGet, messageTextSend } from "@adaptive-ds/waha-client"
 
 // From env (WAHA_BASE_URL, WAHA_API_KEY, WAHA_SESSION, …)
 const fromEnv = wahaClientFromEnv()

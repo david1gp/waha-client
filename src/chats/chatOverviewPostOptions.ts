@@ -1,5 +1,5 @@
-import type { OverviewBodyRequest } from "./overviewBodyRequest.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { OverviewBodyRequest } from "./overviewBodyRequest.js"
 
 export type ChatOverviewPostOptions = {
   config: WahaClientConfig

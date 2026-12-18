@@ -1,7 +1,7 @@
+import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import type { MessageSortField } from "../messages/messageSortField.js"
 import type { SortOrder } from "./sortOrder.js"
 import type { WaMessageAckName } from "./waMessageAckName.js"
-import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 
 export type ChatMessageListOptions = {
   config: WahaClientConfig

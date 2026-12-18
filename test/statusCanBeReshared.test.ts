@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { statusImageSend } from "../src/status/statusImageSend.js"
 import { statusTextSend } from "../src/status/statusTextSend.js"
 import { statusVideoSend } from "../src/status/statusVideoSend.js"
 import { statusVoiceSend } from "../src/status/statusVoiceSend.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 const remoteFile = (mimetype: string) => ({ mimetype, url: "https://example.com/media.bin" })
 

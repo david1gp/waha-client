@@ -1,6 +1,6 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
-import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
+import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliFail } from "../../cli/cliFail.js"
 import { cliJsonFlagParam } from "../../cli/cliJsonFlagParam.js"
 import { cliJsonParse } from "../../cli/cliJsonParse.js"

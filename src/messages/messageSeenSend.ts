@@ -1,14 +1,13 @@
-import type { MessageSeenSendOptions } from "./messageSeenSendOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { chatIdSchema } from "../chats/chatIdSchema.js"
+import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { configSchema } from "../client/configSchema.js"
-import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
+import type { MessageSeenSendOptions } from "./messageSeenSendOptions.js"
 
 const messageSeenSendOptionsSchema = a.object({
   config: configSchema,

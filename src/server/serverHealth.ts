@@ -1,10 +1,9 @@
-import type { ServerHealthOptions } from "./serverHealthOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { HealthCheckResponse } from "./healthCheckResponse.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { HealthCheckResponse } from "./healthCheckResponse.js"
+import type { ServerHealthOptions } from "./serverHealthOptions.js"
 
 const serverHealthOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

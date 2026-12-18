@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
-import { messageTextSend } from "../src/messages/messageTextSend.js"
-import { numberStatusCheck } from "../src/messages/numberStatusCheck.js"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { messageIdNewGet } from "../src/messages/messageIdNewGet.js"
 import { messageReactionSet } from "../src/messages/messageReactionSet.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
+import { messageTextSend } from "../src/messages/messageTextSend.js"
+import { numberStatusCheck } from "../src/messages/numberStatusCheck.js"
 
 describe("chattingApi", () => {
   const originalFetch = globalThis.fetch

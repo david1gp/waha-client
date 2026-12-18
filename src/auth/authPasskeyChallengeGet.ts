@@ -1,12 +1,11 @@
-import type { AuthPasskeyChallengeGetOptions } from "./authPasskeyChallengeGetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { PasskeyChallenge } from "./passkeyChallenge.js"
-import { authResolveSession } from "./authResolveSession.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { AuthPasskeyChallengeGetOptions } from "./authPasskeyChallengeGetOptions.js"
+import { authResolveSession } from "./authResolveSession.js"
+import type { PasskeyChallenge } from "./passkeyChallenge.js"
 
 const authPasskeyChallengeGetOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

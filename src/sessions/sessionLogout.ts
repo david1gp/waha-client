@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
+import { wahaClientConfigSchema } from "../client/wahaClientConfigSchema.js"
+import { wahaPathApi } from "../client/wahaPathApi.js"
+import { wahaRequest } from "../client/wahaRequest.js"
+import type { SessionDTO } from "./sessionDTO.js"
 import type { SessionLogoutOptions } from "./sessionLogoutOptions.js"
 import { sessionResolveName } from "./sessionResolveName.js"
-import type { SessionDTO } from "./sessionDTO.js"
-import { wahaPathApi } from "../client/wahaPathApi.js"
-import { wahaClientConfigSchema } from "../client/wahaClientConfigSchema.js"
-import { wahaRequest } from "../client/wahaRequest.js"
 
 const sessionLogoutOptionsSchema = a.object({
   config: wahaClientConfigSchema,

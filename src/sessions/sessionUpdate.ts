@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { SessionUpdateOptions } from "./sessionUpdateOptionsSchema.js"
-import { sessionResolveName } from "./sessionResolveName.js"
-import { sessionUpdateOptionsSchema } from "./sessionUpdateOptionsSchema.js"
-import type { SessionDTO } from "./sessionDTO.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { SessionDTO } from "./sessionDTO.js"
+import { sessionResolveName } from "./sessionResolveName.js"
+import type { SessionUpdateOptions } from "./sessionUpdateOptionsSchema.js"
+import { sessionUpdateOptionsSchema } from "./sessionUpdateOptionsSchema.js"
 
 export async function sessionUpdate(options: SessionUpdateOptions): PromiseResult<SessionDTO> {
   const op = "sessionUpdate"

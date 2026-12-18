@@ -1,5 +1,5 @@
-import type { PhoneNumbersAppName } from "./phoneNumbersAppName.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
+import type { PhoneNumbersAppName } from "./phoneNumbersAppName.js"
 
 export function phoneNumbersCachePath(
   app: PhoneNumbersAppName,

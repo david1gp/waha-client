@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { groupCreate } from "../src/groups/groupCreate.js"
 import { groupGet } from "../src/groups/groupGet.js"
+import type { GroupInfo } from "../src/groups/groupInfo.js"
 import { groupJoinInfoGet } from "../src/groups/groupJoinInfoGet.js"
 import { groupList } from "../src/groups/groupList.js"
 import { groupMemberAddModeGet } from "../src/groups/groupMemberAddModeGet.js"
@@ -10,9 +12,7 @@ import { groupMembershipApprovalSet } from "../src/groups/groupMembershipApprova
 import { groupParticipantJoinRequestApprove } from "../src/groups/groupParticipantJoinRequestApprove.js"
 import { groupParticipantJoinRequestList } from "../src/groups/groupParticipantJoinRequestList.js"
 import { groupParticipantJoinRequestReject } from "../src/groups/groupParticipantJoinRequestReject.js"
-import type { GroupInfo } from "../src/groups/groupInfo.js"
 import * as publicApi from "../src/index.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 describe("groupApi", () => {
   const originalFetch = globalThis.fetch

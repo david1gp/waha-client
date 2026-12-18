@@ -1,15 +1,15 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { ProxyWebSocketResultDTO } from "../proxy/proxyWebSocketResultDTO.js"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
-import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaClientConfigProbe } from "../client/wahaClientConfigProbe.js"
+import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { proxyProbeServerDefaults } from "../proxy/proxyProbeServerDefaults.js"
 import { proxyProbeWaitBudgetMs } from "../proxy/proxyProbeWaitBudgetMs.js"
+import type { ProxyWebSocketResultDTO } from "../proxy/proxyWebSocketResultDTO.js"
 import {
-  sessionProxyProbeWebsocketOptionsSchema,
   type SessionProxyProbeWebsocketOptions,
+  sessionProxyProbeWebsocketOptionsSchema,
 } from "./sessionProxyProbeWebsocketOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 

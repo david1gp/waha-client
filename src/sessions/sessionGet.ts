@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { SessionGetOptions } from "./sessionGetOptionsSchema.js"
-import { sessionGetOptionsSchema } from "./sessionGetOptionsSchema.js"
-import { sessionResolveName } from "./sessionResolveName.js"
-import type { SessionInfo } from "./sessionInfo.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { SessionGetOptions } from "./sessionGetOptionsSchema.js"
+import { sessionGetOptionsSchema } from "./sessionGetOptionsSchema.js"
+import type { SessionInfo } from "./sessionInfo.js"
+import { sessionResolveName } from "./sessionResolveName.js"
 
 /** WAHA-local read · GET /api/sessions/{session} — session record; no WhatsApp call. */
 export async function sessionGet(options: SessionGetOptions): PromiseResult<SessionInfo> {

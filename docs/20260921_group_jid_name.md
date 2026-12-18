@@ -1,9 +1,11 @@
 # Group response jid/name
 
 ## Goal
+
 Expose group information consistently as `jid` and `name`, close to GOWS naming. The user accepts the breaking replacement of `GroupInfo.id` and `GroupInfo.subject`. Commit using the commits skill, then release and verify GitHub Actions and npm publication.
 
 ## Decisions
+
 - Scope is HTTP `GroupInfo` responses from groupList, groupGet, groupCreate, and groupJoinInfoGet.
 - Accept GOWS `JID`/`Name`, existing WAHA `id`/`subject`, and normalized `jid`/`name` as input; return only `jid`/`name` for group identity/name.
 - Use existing Valibot and Result/error conventions. Validate responses rather than asserting unknown JSON is GroupInfo.
@@ -15,15 +17,18 @@ Expose group information consistently as `jid` and `name`, close to GOWS naming.
 - Use installed libraries and code-style skill for TypeScript changes. No additional dependencies.
 
 ## Approach
+
 Implement a small shared response-validation/normalization boundary and apply it to the four methods, preserving existing error handling. Cover GOWS and canonical WAHA fixtures, missing optional fields, invalid required fields, and list behavior. Update relevant public usage documentation and type tests. Independently review the change, then delegate commits and release in sequence.
 
 ## Tasks and status
+
 1. Implement normalization, types, documentation and focused tests; run typecheck/tests/build. Status: completed.
 2. Independently review scope, correctness and verification; resolve any findings. Status: completed.
 3. Delegate a fresh Luna agent to load commits skill, create conventional commits and push task changes. Status: completed.
 4. Delegate a fresh Luna agent to release 0.5.0, monitor GitHub Actions through completion, verify GitHub release and npm package; diagnose and correct failures and retry/re-release as necessary. Status: completed.
 
 ## Current context
+
 - Released version is 0.5.0. The four group methods share a Valibot response normalizer and expose jid/name.
 - Deployed WAHA 2026.8.2 GOWS returns raw GOWS JSON for the four methods. Its OpenAPI does not provide concrete response schemas for these routes. The normalized GroupInfo schema is used for events instead.
 - Relevant areas: src/groupTypes.ts, the four group method files, src/wahaRequest.ts, test/groupApi.test.ts, README.md, ops/release.sh and .github/workflows/publish.yml.

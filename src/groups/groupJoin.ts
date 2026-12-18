@@ -1,12 +1,11 @@
-import type { GroupJoinOptions } from "./groupJoinOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { GroupJoinResponse } from "./groupJoinResponse.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { GroupJoinOptions } from "./groupJoinOptions.js"
+import type { GroupJoinResponse } from "./groupJoinResponse.js"
 
 const groupJoinOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

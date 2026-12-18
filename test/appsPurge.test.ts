@@ -5,9 +5,9 @@ import { phoneNumbersCacheDbGet } from "../src/apps/phoneNumbersCacheDbGet.js"
 import { phoneNumbersCacheMemoryGet } from "../src/apps/phoneNumbersCacheMemoryGet.js"
 import { phoneNumbersCachePurge } from "../src/apps/phoneNumbersCachePurge.js"
 import { phoneNumbersCacheStatsGet } from "../src/apps/phoneNumbersCacheStatsGet.js"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import * as publicApi from "../src/index.js"
 import { sessionLogout } from "../src/sessions/sessionLogout.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 describe("appsPurge", () => {
   const originalFetch = globalThis.fetch

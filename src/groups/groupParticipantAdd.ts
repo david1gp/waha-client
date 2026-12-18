@@ -1,12 +1,11 @@
-import type { GroupParticipantAddOptions } from "./groupParticipantAddOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { GroupParticipantRef } from "./groupParticipantRef.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { GroupParticipantAddOptions } from "./groupParticipantAddOptions.js"
+import type { GroupParticipantRef } from "./groupParticipantRef.js"
 
 const participantSchema = a.object({ id: a.string() })
 

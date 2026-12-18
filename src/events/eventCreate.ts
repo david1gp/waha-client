@@ -1,17 +1,16 @@
-import type { EventCreateOptions } from "./eventCreateOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { chatIdSchema } from "../chats/chatIdSchema.js"
+import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { configSchema } from "../client/configSchema.js"
-import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
-import type { WAMessage } from "../messages/waMessage.js"
-import type { EventMessage } from "./eventMessage.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { WAMessage } from "../messages/waMessage.js"
+import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
+import type { EventCreateOptions } from "./eventCreateOptions.js"
+import type { EventMessage } from "./eventMessage.js"
 
 const eventLocationSchema = a.object({
   name: a.pipe(a.string(), a.minLength(1)),

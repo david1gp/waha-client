@@ -1,11 +1,10 @@
-import type { ServerVersionGetOptions } from "./serverVersionGetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { WahaEnvironment } from "./wahaEnvironment.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import type { ServerVersionGetOptions } from "./serverVersionGetOptions.js"
+import type { WahaEnvironment } from "./wahaEnvironment.js"
 
 const serverVersionGetOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

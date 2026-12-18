@@ -1,5 +1,5 @@
-import type { MessageListMessage } from "./messageListMessage.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { MessageListMessage } from "./messageListMessage.js"
 
 export type MessageListSendOptions = {
   config: WahaClientConfig

@@ -1,5 +1,5 @@
-import type { MessageContact } from "./messageContact.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { MessageContact } from "./messageContact.js"
 
 export type MessageContactVcardSendOptions = {
   config: WahaClientConfig

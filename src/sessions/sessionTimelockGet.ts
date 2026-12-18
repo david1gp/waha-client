@@ -1,12 +1,11 @@
-import type { SessionTimelockGetOptions } from "./sessionTimelockGetOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import type { ReachoutTimelockData } from "./reachoutTimelockData.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathSession } from "../client/wahaPathSession.js"
 import { wahaRequest } from "../client/wahaRequest.js"
 import { wahaResolveSession } from "../client/wahaResolveSession.js"
+import type { ReachoutTimelockData } from "./reachoutTimelockData.js"
+import type { SessionTimelockGetOptions } from "./sessionTimelockGetOptions.js"
 
 const sessionTimelockGetOptionsSchema = a.object({
   config: a.custom<WahaClientConfig>((v) => typeof v === "object" && v !== null),

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, mock, test } from "bun:test"
+import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 import { groupMemberShareHistoryModeGet } from "../src/groups/groupMemberShareHistoryModeGet.js"
 import { groupMemberShareHistoryModeSet } from "../src/groups/groupMemberShareHistoryModeSet.js"
 import { groupParticipantTagGet } from "../src/groups/groupParticipantTagGet.js"
@@ -6,7 +7,6 @@ import { groupParticipantTagMyGet } from "../src/groups/groupParticipantTagMyGet
 import { groupParticipantTagMySet } from "../src/groups/groupParticipantTagMySet.js"
 import { groupParticipantTagsGet } from "../src/groups/groupParticipantTagsGet.js"
 import * as publicApi from "../src/index.js"
-import { wahaClientConfig } from "../src/client/wahaClientConfig.js"
 
 describe("groupMemberTags", () => {
   const originalFetch = globalThis.fetch

@@ -1,5 +1,5 @@
-import type { EventMessage } from "./eventMessage.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
+import type { EventMessage } from "./eventMessage.js"
 
 export type EventCreateOptions = {
   config: WahaClientConfig

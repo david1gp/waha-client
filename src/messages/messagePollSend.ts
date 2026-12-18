@@ -1,17 +1,16 @@
-import type { MessagePollSendOptions } from "./messagePollSendOptions.js"
-
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { chatIdSchema } from "../chats/chatIdSchema.js"
+import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { configSchema } from "../client/configSchema.js"
-import { messagePollSchema } from "./messagePollSchema.js"
-import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
-import type { MessagePoll } from "./messagePoll.js"
-import type { WAMessage } from "./waMessage.js"
 import type { WahaClientConfig } from "../client/wahaClientConfigSchema.js"
 import { wahaPathApi } from "../client/wahaPathApi.js"
 import { wahaRequest } from "../client/wahaRequest.js"
+import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
+import type { MessagePoll } from "./messagePoll.js"
+import { messagePollSchema } from "./messagePollSchema.js"
+import type { MessagePollSendOptions } from "./messagePollSendOptions.js"
+import type { WAMessage } from "./waMessage.js"
 
 const messagePollSendOptionsSchema = a.object({
   config: configSchema,

@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
+import { wahaPathApi } from "../client/wahaPathApi.js"
+import { wahaRequest } from "../client/wahaRequest.js"
+import type { MeInfo } from "./meInfo.js"
 import type { SessionPathOptions } from "./sessionPathOptionsSchema.js"
 import { sessionPathOptionsSchema } from "./sessionPathOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
-import type { MeInfo } from "./meInfo.js"
-import { wahaPathApi } from "../client/wahaPathApi.js"
-import { wahaRequest } from "../client/wahaRequest.js"
 
 /** WAHA-local read · GET /api/sessions/{session}/me — authenticated account info from WAHA session state; no WhatsApp call. */
 export async function sessionMe(options: SessionPathOptions): PromiseResult<MeInfo | null> {
