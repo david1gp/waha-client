@@ -36,8 +36,9 @@
     "release": "bash ./ops/release.sh",
     "update": "bun update",
     "update:commit": "bun update && git add package.json && bun run tsc && git commit -m \"chore(deps): update dependencies\" && git push",
-    "format": "biome format --write src test package.json tsconfig.json tsconfig.lib.json biome.json",
-    "format:check": "biome format src test package.json tsconfig.json tsconfig.lib.json biome.json",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script",
     "type-check": "bun --check",
     "check": "bun run format:check && bun run type-check && bun run test",
     "clean": "rm -rf ./dist",
@@ -51,14 +52,8 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@types/bun": "^1.4.4",
     "typescript": "^7.1.2"
-  },
-  "prettier": {
-    "semi": false,
-    "printWidth": 120,
-    "trailingComma": "all"
   },
   "imports": {
     "#result": "@adaptive-ds/result"
