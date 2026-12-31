@@ -10,7 +10,6 @@ import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
 import type { MessageLinkPreviewSendOptions } from "./messageLinkPreviewSendOptions.js"
 import type { WAMessage } from "./waMessage.js"
 
-/** @deprecated Prefer messageTextSend with linkPreview or messageLinkCustomPreviewSend */
 const messageLinkPreviewSendOptionsSchema = a.object({
   config: configSchema,
   session: sessionOptionalSchema,

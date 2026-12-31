@@ -6,7 +6,6 @@ import type { SessionInfo } from "./sessionInfo.js"
 import type { SessionListOptions } from "./sessionListOptionsSchema.js"
 import { sessionListOptionsSchema } from "./sessionListOptionsSchema.js"
 
-/** WAHA-local read · GET /api/sessions — list WAHA session records; no WhatsApp call. */
 export async function sessionList(options: SessionListOptions): PromiseResult<SessionInfo[]> {
   const op = "sessionList"
   const parsed = a.safeParse(sessionListOptionsSchema, options)

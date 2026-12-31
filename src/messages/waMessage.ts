@@ -25,7 +25,6 @@ export type WAMessage = {
   }
   vCards?: string[]
   replyTo?: unknown
-  /** Status posted to a group (Group Status), not a regular group message. */
   isGroupStatus?: boolean
   _data?: unknown
 }

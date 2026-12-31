@@ -10,5 +10,3 @@ export type ContactListAllOptions = {
   sortBy?: ContactSortField
   sortOrder?: SortOrder
 }
-
-/** GET /api/contacts/all?session=… */

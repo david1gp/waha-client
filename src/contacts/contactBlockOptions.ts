@@ -5,5 +5,3 @@ export type ContactBlockOptions = {
   session?: string
   contactId: string
 }
-
-/** POST /api/contacts/block — injects session into body. */

@@ -6,5 +6,3 @@ export type MediaVideoConvertOptions = {
   url?: string
   data?: string
 }
-
-/** POST /api/{session}/media/convert/video → mp4 bytes. */

@@ -4,5 +4,3 @@ export type ScreenshotGetOptions = {
   config: WahaClientConfig
   session?: string
 }
-
-/** GET /api/screenshot?session=… → JPEG bytes. */

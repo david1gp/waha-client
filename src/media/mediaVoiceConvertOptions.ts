@@ -6,5 +6,3 @@ export type MediaVoiceConvertOptions = {
   url?: string
   data?: string
 }
-
-/** POST /api/{session}/media/convert/voice → opus bytes. */

@@ -13,7 +13,6 @@ import {
 } from "./sessionProxyProbeConnectOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 
-/** WAHA · POST /api/sessions/{session}/proxy/probe/connect — is the session's proxy server reachable; credentials are not checked. */
 export async function sessionProxyProbeConnect(
   options: SessionProxyProbeConnectOptions,
 ): PromiseResult<ProxyConnectResultDTO> {

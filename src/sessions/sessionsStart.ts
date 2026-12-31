@@ -7,7 +7,6 @@ import { sessionResolveName } from "./sessionResolveName.js"
 import type { SessionsStartOptions } from "./sessionsStartOptionsSchema.js"
 import { sessionsStartOptionsSchema } from "./sessionsStartOptionsSchema.js"
 
-/** @deprecated WAHA POST /api/sessions/start — upsert and start */
 export async function sessionsStart(options: SessionsStartOptions): PromiseResult<SessionDTO> {
   const op = "sessionsStart"
   const parsed = a.safeParse(sessionsStartOptionsSchema, options)

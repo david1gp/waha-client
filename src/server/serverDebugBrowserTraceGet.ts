@@ -13,7 +13,6 @@ const serverDebugBrowserTraceGetOptionsSchema = a.object({
   categories: a.optional(a.array(a.string())),
 })
 
-/** WAHA-local read · GET /api/server/debug/browser/trace/{session} — WAHA browser trace; no WhatsApp call. */
 export async function serverDebugBrowserTraceGet(
   options: ServerDebugBrowserTraceGetOptions,
 ): PromiseResult<Uint8Array> {
@@ -27,7 +26,6 @@ export async function serverDebugBrowserTraceGet(
 
   const query: Record<string, string | number | boolean | undefined | null> = { seconds }
   if (categories !== undefined && categories.length > 0) {
-    // Nest accepts a single value and wraps it; pass first when multiple unsupported by query helper
     query.categories = categories.length === 1 ? categories[0] : categories.join(",")
   }
 

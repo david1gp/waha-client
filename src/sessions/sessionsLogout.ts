@@ -6,7 +6,6 @@ import { sessionResolveName } from "./sessionResolveName.js"
 import type { SessionsLogoutOptions } from "./sessionsLogoutOptionsSchema.js"
 import { sessionsLogoutOptionsSchema } from "./sessionsLogoutOptionsSchema.js"
 
-/** @deprecated WAHA POST /api/sessions/logout */
 export async function sessionsLogout(options: SessionsLogoutOptions): PromiseResult<undefined> {
   const op = "sessionsLogout"
   const parsed = a.safeParse(sessionsLogoutOptionsSchema, options)

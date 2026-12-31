@@ -10,11 +10,6 @@ export type ProxyConfigFlags = {
   proxyPasswordEnv?: string
 }
 
-/**
- * Build a WAHA ProxyConfig from CLI flags.
- * The password is never a flag value: `proxyPasswordEnv` names the environment variable that holds it,
- * so it stays out of argv and shell history.
- */
 export function proxyConfigFlagsParse(flags: ProxyConfigFlags): Result<ProxyConfig> {
   const op = "proxyConfigFlagsParse"
   const scheme = flags.proxyScheme === undefined ? undefined : a.safeParse(proxySchemeSchema, flags.proxyScheme)

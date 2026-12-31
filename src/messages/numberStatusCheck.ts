@@ -9,14 +9,12 @@ import type { WANumberExistResult } from "../contacts/waNumberExistResult.js"
 import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
 import type { NumberStatusCheckOptions } from "./numberStatusCheckOptions.js"
 
-/** @deprecated Prefer contacts check-exists when available */
 const numberStatusCheckOptionsSchema = a.object({
   config: configSchema,
   session: sessionOptionalSchema,
   phone: a.pipe(a.string(), a.minLength(1)),
 })
 
-/** Live fetch · GET /api/checkNumberStatus — live-check if a phone number is on WhatsApp. */
 export async function numberStatusCheck(options: NumberStatusCheckOptions): PromiseResult<WANumberExistResult> {
   const op = "numberStatusCheck"
   const parsed = a.safeParse(numberStatusCheckOptionsSchema, options)

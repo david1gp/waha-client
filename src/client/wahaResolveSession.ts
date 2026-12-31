@@ -1,7 +1,6 @@
 import { createResult, createResultError, type Result } from "#result"
 import type { WahaClientConfig } from "./wahaClientConfigSchema.js"
 
-/** Resolve session from options: `session ?? config.session`. */
 export function wahaResolveSession(op: string, config: WahaClientConfig, session: string | undefined): Result<string> {
   const resolved = session ?? config.session
   if (resolved == null || resolved === "") {

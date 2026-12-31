@@ -13,7 +13,6 @@ import {
 } from "./sessionProxyProbeExitIpOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 
-/** WAHA · POST /api/sessions/{session}/proxy/probe/exit-ip — the IP address the internet sees behind the session's proxy. */
 export async function sessionProxyProbeExitIp(
   options: SessionProxyProbeExitIpOptions,
 ): PromiseResult<ProxyExitIpResultDTO> {

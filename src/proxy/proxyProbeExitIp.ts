@@ -9,7 +9,6 @@ import { type ProxyProbeExitIpOptions, proxyProbeExitIpOptionsSchema } from "./p
 import { proxyProbeServerDefaults } from "./proxyProbeServerDefaults.js"
 import { proxyProbeWaitBudgetMs } from "./proxyProbeWaitBudgetMs.js"
 
-/** WAHA · POST /api/proxy/probe/exit-ip — the IP address the internet sees behind the proxy. */
 export async function proxyProbeExitIp(options: ProxyProbeExitIpOptions): PromiseResult<ProxyExitIpResultDTO> {
   const op = "proxyProbeExitIp"
   const parsed = a.safeParse(proxyProbeExitIpOptionsSchema, options)

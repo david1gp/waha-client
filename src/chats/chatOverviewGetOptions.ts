@@ -6,6 +6,5 @@ export type ChatOverviewGetOptions = {
   limit?: number
   offset?: number
   merge?: boolean
-  /** Filter by chat ids (GET query `ids`) */
   ids?: string[]
 }

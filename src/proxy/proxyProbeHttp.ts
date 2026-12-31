@@ -9,7 +9,6 @@ import { type ProxyProbeHttpOptions, proxyProbeHttpOptionsSchema } from "./proxy
 import { proxyProbeServerDefaults } from "./proxyProbeServerDefaults.js"
 import { proxyProbeWaitBudgetMs } from "./proxyProbeWaitBudgetMs.js"
 
-/** WAHA · POST /api/proxy/probe/http — a website reached through the proxy, checking credentials and internet access. */
 export async function proxyProbeHttp(options: ProxyProbeHttpOptions): PromiseResult<ProxyHttpResultDTO> {
   const op = "proxyProbeHttp"
   const parsed = a.safeParse(proxyProbeHttpOptionsSchema, options)

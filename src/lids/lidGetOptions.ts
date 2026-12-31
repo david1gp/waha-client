@@ -5,5 +5,3 @@ export type LidGetOptions = {
   session?: string
   lid: string
 }
-
-/** GET /api/{session}/lids/{lid} */

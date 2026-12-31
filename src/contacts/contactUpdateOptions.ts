@@ -7,5 +7,3 @@ export type ContactUpdateOptions = {
   firstName: string
   lastName: string
 }
-
-/** PUT /api/{session}/contacts/{chatId} */

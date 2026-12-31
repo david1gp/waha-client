@@ -5,5 +5,3 @@ export type ContactExistsCheckOptions = {
   session?: string
   phone: string
 }
-
-/** GET /api/contacts/check-exists?session=…&phone=… */

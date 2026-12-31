@@ -1,6 +1,5 @@
 import { createResult, createResultError, type Result } from "#result"
 
-/** Parse JSON supplied by a CLI flag; schema validation remains the library operation's responsibility. */
 export function cliJsonParse(value: string | undefined, op: string, flagName = "json"): Result<unknown | undefined> {
   if (value === undefined) return createResult(undefined)
 

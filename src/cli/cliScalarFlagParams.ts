@@ -1,4 +1,3 @@
-/** Small, explicit Stricli descriptor factories for scalar operation options. */
 export const cliScalarFlagParams = {
   optionalBoolean(brief: string) {
     return { kind: "boolean" as const, optional: true as const, brief }

@@ -6,6 +6,5 @@ export type ChatMessagePinOptions = {
   session?: string
   chatId: string
   messageId: string
-  /** Seconds: 86400 (day), 604800 (week), 2592000 (month) */
   duration: PinDuration
 }

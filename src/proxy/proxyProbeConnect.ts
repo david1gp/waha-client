@@ -9,7 +9,6 @@ import { type ProxyProbeConnectOptions, proxyProbeConnectOptionsSchema } from ".
 import { proxyProbeServerDefaults } from "./proxyProbeServerDefaults.js"
 import { proxyProbeWaitBudgetMs } from "./proxyProbeWaitBudgetMs.js"
 
-/** WAHA · POST /api/proxy/probe/connect — is the proxy server reachable; credentials are not checked. */
 export async function proxyProbeConnect(options: ProxyProbeConnectOptions): PromiseResult<ProxyConnectResultDTO> {
   const op = "proxyProbeConnect"
   const parsed = a.safeParse(proxyProbeConnectOptionsSchema, options)

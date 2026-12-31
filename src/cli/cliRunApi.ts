@@ -6,7 +6,6 @@ import { cliConfigLoad } from "./cliConfigLoad.js"
 import { cliFail } from "./cliFail.js"
 import { cliWriteJson } from "./cliWriteJson.js"
 
-/** Load config, run API call, print JSON data or Result error + exit 1. */
 export async function cliRunApi<T>(
   ctx: CommandContext,
   flags: CliConfigFlags,

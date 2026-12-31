@@ -3,5 +3,3 @@ export type MyProfile = {
   name: string
   picture: string | null
 }
-
-/** Shared WAHA success envelope */

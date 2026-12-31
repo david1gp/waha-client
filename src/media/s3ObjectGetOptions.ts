@@ -5,5 +5,3 @@ export type S3ObjectGetOptions = {
   bucket: string
   pathParts: string[]
 }
-
-/** GET /api/s3/{bucket}/*parts → object bytes. */

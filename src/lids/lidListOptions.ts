@@ -6,5 +6,3 @@ export type LidListOptions = {
   limit?: number
   offset?: number
 }
-
-/** GET /api/{session}/lids */

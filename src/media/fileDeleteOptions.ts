@@ -5,5 +5,3 @@ export type FileDeleteOptions = {
   session?: string
   pathParts: string[]
 }
-
-/** DELETE /api/files/{session}/*parts. */

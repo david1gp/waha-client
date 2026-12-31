@@ -13,7 +13,6 @@ import {
 } from "./sessionProxyProbeHttpOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 
-/** WAHA · POST /api/sessions/{session}/proxy/probe/http — a website reached through the session's proxy. */
 export async function sessionProxyProbeHttp(options: SessionProxyProbeHttpOptions): PromiseResult<ProxyHttpResultDTO> {
   const op = "sessionProxyProbeHttp"
   const parsed = a.safeParse(sessionProxyProbeHttpOptionsSchema, options)

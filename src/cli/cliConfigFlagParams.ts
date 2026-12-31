@@ -1,4 +1,3 @@
-/** Shared optional flags that override env. */
 export const cliConfigFlagParams = {
   baseUrl: {
     kind: "parsed" as const,

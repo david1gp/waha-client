@@ -2,7 +2,6 @@ import { wahaWebSocketObservationCreate } from "./wahaWebSocketObservationCreate
 import type { WahaWebSocketObserveManyObserver } from "./wahaWebSocketObserveManyObserver.js"
 import type { WahaWebSocketObserveManyOptions } from "./wahaWebSocketObserveManyOptions.js"
 
-/** Observe validated events continuously on one WebSocket connection. */
 export function wahaWebSocketObserveMany<TPayload = unknown>(
   options: WahaWebSocketObserveManyOptions<TPayload>,
 ): WahaWebSocketObserveManyObserver {

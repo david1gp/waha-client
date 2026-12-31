@@ -7,7 +7,6 @@ import type { SessionPathOptions } from "./sessionPathOptionsSchema.js"
 import { sessionPathOptionsSchema } from "./sessionPathOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 
-/** WAHA-local · POST /api/sessions/{session}/proxy/info — the session's proxy URL without credentials; no network call. */
 export async function sessionProxyInfo(options: SessionPathOptions): PromiseResult<ProxyInfoDTO> {
   const op = "sessionProxyInfo"
   const parsed = a.safeParse(sessionPathOptionsSchema, options)

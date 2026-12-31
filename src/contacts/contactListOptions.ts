@@ -5,5 +5,3 @@ export type ContactListOptions = {
   session?: string
   contactId: string
 }
-
-/** GET /api/contacts?session=…&contactId=… */

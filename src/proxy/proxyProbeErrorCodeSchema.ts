@@ -1,6 +1,5 @@
 import * as a from "valibot"
 
-/** Probe failure code, WAHA `ProxyErrorCode`. */
 export const proxyProbeErrorCodeSchema = a.picklist([
   "PROXY_AUTH_FAILED",
   "PROXY_CONNECTION_REFUSED",

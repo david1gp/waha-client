@@ -5,5 +5,3 @@ export type FileGetOptions = {
   session?: string
   pathParts: string[]
 }
-
-/** GET /api/files/{session}/*parts → file bytes. */

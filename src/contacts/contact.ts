@@ -11,5 +11,3 @@ export type Contact = {
   isBlocked?: boolean
   [key: string]: unknown
 }
-
-/** GET /api/contacts/check-exists (also used by checkNumberStatus) */

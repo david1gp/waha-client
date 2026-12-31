@@ -6,5 +6,3 @@ export type ContactProfilePictureGetOptions = {
   contactId: string
   refresh?: boolean
 }
-
-/** GET /api/contacts/profile-picture?session=…&contactId=…&refresh=… */

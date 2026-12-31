@@ -10,7 +10,6 @@ import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
 import type { MessageReplyOptions } from "./messageReplyOptions.js"
 import type { WAMessage } from "./waMessage.js"
 
-/** @deprecated Prefer reply_to on messageTextSend / media sends */
 const messageReplyOptionsSchema = a.object({
   config: configSchema,
   session: sessionOptionalSchema,

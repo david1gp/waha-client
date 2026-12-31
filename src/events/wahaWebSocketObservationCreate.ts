@@ -219,9 +219,7 @@ export function wahaWebSocketObservationCreate<TPayload>(
   const closeSocket = (): void => {
     try {
       socket.close()
-    } catch {
-      // Preserve the original Result and keep close idempotent.
-    }
+    } catch {}
   }
 
   const settleReady = (result: Result<void>): void => {
@@ -297,25 +295,19 @@ export function wahaWebSocketObservationCreate<TPayload>(
     socket.addEventListener("error", () => {
       try {
         fail(ERRORS.webSocketError, true)
-      } catch {
-        // Result settlement must not expose listener exceptions.
-      }
+      } catch {}
     })
     socket.addEventListener("close", () => {
       try {
         if (!completedSettled) fail(opened ? ERRORS.closedBeforeEvent : ERRORS.closedBeforeReady, false)
-      } catch {
-        // Result settlement must not expose listener exceptions.
-      }
+      } catch {}
     })
 
     const timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS
     timeoutId = setTimeout(() => {
       try {
         fail(ERRORS.timeout, true)
-      } catch {
-        // Result settlement must not expose timer exceptions.
-      }
+      } catch {}
     }, timeoutMs)
     if (completedSettled) {
       clearTimeout(timeoutId)

@@ -15,7 +15,6 @@ import { type ProxyConfigFlags, proxyConfigFlagsParse } from "./proxyConfigFlags
 type TimeoutFlags = { probeTimeout?: number; timeoutMs?: number }
 type SessionlessFlags = { baseUrl?: string; apiKey?: string }
 
-// Global proxy routes are sessionless: they expose no --session flag.
 const sessionlessConfigFlagParams = {
   baseUrl: cliConfigFlagParams.baseUrl,
   apiKey: cliConfigFlagParams.apiKey,

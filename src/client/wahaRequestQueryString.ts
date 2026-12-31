@@ -1,4 +1,3 @@
-/** Build `?k=v` query string; skips null/undefined values. */
 export function wahaRequestQueryString(
   query?: Record<string, string | number | boolean | readonly string[] | undefined | null>,
 ): string {

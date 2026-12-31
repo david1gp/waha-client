@@ -29,7 +29,6 @@ const channelUpdateOptionsSchema = a.object({
   picture: a.optional(a.nullable(wahaFileSchema)),
 })
 
-/** Live update · PATCH /api/{session}/channels/{id} — picture null removes, undefined keeps. */
 export async function channelUpdate(options: ChannelUpdateOptions): PromiseResult<Channel> {
   const op = "channelUpdate"
   const parsed = a.safeParse(channelUpdateOptionsSchema, options)

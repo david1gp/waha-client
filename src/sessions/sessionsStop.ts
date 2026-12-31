@@ -6,7 +6,6 @@ import { sessionResolveName } from "./sessionResolveName.js"
 import type { SessionsStopOptions } from "./sessionsStopOptionsSchema.js"
 import { sessionsStopOptionsSchema } from "./sessionsStopOptionsSchema.js"
 
-/** @deprecated WAHA POST /api/sessions/stop */
 export async function sessionsStop(options: SessionsStopOptions): PromiseResult<undefined> {
   const op = "sessionsStop"
   const parsed = a.safeParse(sessionsStopOptionsSchema, options)

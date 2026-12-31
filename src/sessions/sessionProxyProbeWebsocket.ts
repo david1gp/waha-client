@@ -13,7 +13,6 @@ import {
 } from "./sessionProxyProbeWebsocketOptionsSchema.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 
-/** WAHA · POST /api/sessions/{session}/proxy/probe/websocket — holds a WebSocket open through the session's proxy. */
 export async function sessionProxyProbeWebsocket(
   options: SessionProxyProbeWebsocketOptions,
 ): PromiseResult<ProxyWebSocketResultDTO> {

@@ -10,7 +10,6 @@ import { sessionOptionalSchema } from "../sessions/sessionOptionalSchema.js"
 import type { MessagesGetOptions } from "./messagesGetOptions.js"
 import type { WAMessage } from "./waMessage.js"
 
-/** @deprecated Prefer GET /api/chats/{id}/messages */
 const messagesGetOptionsSchema = a.object({
   config: configSchema,
   session: sessionOptionalSchema,
@@ -27,7 +26,6 @@ const messagesGetOptionsSchema = a.object({
   "filter.ack": a.optional(a.string()),
 })
 
-/** Cached read · GET /api/messages — messages from engine store synced from your WhatsApp account (may be stale). */
 export async function messagesGet(options: MessagesGetOptions): PromiseResult<WAMessage[]> {
   const op = "messagesGet"
   const parsed = a.safeParse(messagesGetOptionsSchema, options)

@@ -12,7 +12,6 @@ import {
 } from "./proxyProbeWebsocketOptionsSchema.js"
 import type { ProxyWebSocketResultDTO } from "./proxyWebSocketResultDTO.js"
 
-/** WAHA · POST /api/proxy/probe/websocket — holds a WebSocket open through the proxy for the duration. */
 export async function proxyProbeWebsocket(options: ProxyProbeWebsocketOptions): PromiseResult<ProxyWebSocketResultDTO> {
   const op = "proxyProbeWebsocket"
   const parsed = a.safeParse(proxyProbeWebsocketOptionsSchema, options)

@@ -7,7 +7,6 @@ import { sessionGetOptionsSchema } from "./sessionGetOptionsSchema.js"
 import type { SessionInfo } from "./sessionInfo.js"
 import { sessionResolveName } from "./sessionResolveName.js"
 
-/** WAHA-local read · GET /api/sessions/{session} — session record; no WhatsApp call. */
 export async function sessionGet(options: SessionGetOptions): PromiseResult<SessionInfo> {
   const op = "sessionGet"
   const parsed = a.safeParse(sessionGetOptionsSchema, options)

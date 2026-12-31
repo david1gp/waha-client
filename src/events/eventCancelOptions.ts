@@ -5,5 +5,3 @@ export type EventCancelOptions = {
   session?: string
   id: string
 }
-
-/** POST /api/{session}/events/{id}/cancel — may be disabled upstream; path matches WAHA DTO. */

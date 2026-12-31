@@ -5,5 +5,3 @@ export type LidByPhoneGetOptions = {
   session?: string
   phoneNumber: string
 }
-
-/** GET /api/{session}/lids/pn/{phoneNumber} */

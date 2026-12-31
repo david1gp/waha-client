@@ -4,7 +4,6 @@ import { wahaWebSocketObservationCreate } from "./wahaWebSocketObservationCreate
 import type { WahaWebSocketObserveOptions } from "./wahaWebSocketObserveOptions.js"
 import type { WahaWebSocketObserver } from "./wahaWebSocketObserver.js"
 
-/** Observe the first requested typed event without reconnecting. */
 export function wahaWebSocketObserve<TPayload = unknown>(
   options: WahaWebSocketObserveOptions<TPayload>,
 ): WahaWebSocketObserver<TPayload> {

@@ -1,4 +1,3 @@
-/** Inject default session into a plain object body when missing. */
 export function wahaRequestBodyWithSession(
   body: unknown,
   session: string | undefined,

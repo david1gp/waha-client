@@ -109,7 +109,6 @@ export async function wahaRequest(options: WahaRequestOptions): PromiseResult<un
         return createResult(text)
       }
 
-      // json
       if (text === "") return createResult(undefined)
       try {
         return createResult(JSON.parse(text) as unknown)

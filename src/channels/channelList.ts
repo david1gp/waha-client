@@ -14,7 +14,6 @@ const channelListOptionsSchema = a.object({
   role: a.optional(channelRoleFilterSchema),
 })
 
-/** Live fetch · GET /api/{session}/channels — list subscribed channels; live WA-server query on GOWS + NOWEB (engine store on WEBJS). */
 export async function channelList(options: ChannelListOptions): PromiseResult<Channel[]> {
   const op = "channelList"
   const parsed = a.safeParse(channelListOptionsSchema, options)

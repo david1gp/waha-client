@@ -2,15 +2,6 @@ import { createResultError, type Result } from "#result"
 import { wahaClientConfig } from "./wahaClientConfig.js"
 import type { WahaClientConfig } from "./wahaClientConfigSchema.js"
 
-/**
- * Load WAHA client config from process.env (Bun auto-loads `.env` into process.env).
- *
- * - `WAHA_BASE_URL` (required)
- * - `WAHA_API_KEY` (optional)
- * - `WAHA_SESSION` (optional)
- * - `WAHA_TIMEOUT_MS` (optional)
- * - `WAHA_RETRIES` (optional)
- */
 export function wahaClientFromEnv(env: Record<string, string | undefined> = process.env): Result<WahaClientConfig> {
   const op = "wahaClientFromEnv"
   const baseUrl = env.WAHA_BASE_URL

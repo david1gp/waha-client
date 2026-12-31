@@ -11,7 +11,6 @@ const realSetTimeout = globalThis.setTimeout
 const realClearTimeout = globalThis.clearTimeout
 const originalFetch = globalThis.fetch
 
-// Records the delay of every timer the client schedules; the real timer is a no-op so nothing waits
 let recordedDelays: number[] = []
 
 function configOf(input: Partial<WahaClientConfigInput> = {}) {

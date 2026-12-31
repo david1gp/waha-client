@@ -1,4 +1,3 @@
-/** Drop keys whose value is `undefined` so JSON omits them. */
 export function bodyOmitUndefined(obj: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(obj)) {

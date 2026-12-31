@@ -1,7 +1,6 @@
 import { writeFile } from "node:fs/promises"
 import { createResult, createResultError, type PromiseResult } from "#result"
 
-/** Write binary CLI output to a file or return a JSON-safe base64 representation. */
 export async function cliBinaryOutput(
   bytes: Uint8Array,
   output?: string,
